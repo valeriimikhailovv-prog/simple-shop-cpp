@@ -1,0 +1,35 @@
+#include <iostream>
+#include <string>
+#include <map>
+
+	class product {
+		private:
+			int price;
+			int count;
+			std::string category;
+		public:
+			product() : price(0), count(0), category("") {}
+	
+			product(int p, int c, std::string cat) {
+				price = p;	count = c;	category = cat; }
+				
+			int get_price() const {
+				return price; }	};
+	
+	struct shop_product {
+		std::map<std::string, product> shop;
+	
+		void pr_co() {	
+		shop["Огурец"] = product(35, 50, "Овощи");
+		shop["Помидор"] = product(30, 75, "Овощи");	}
+		
+	void init_product() {
+		for (const auto& [name, prod_obj] : shop) {
+			std::cout << "\n\n\tТовар: " << "\n\t" << name << "\n\t" << prod_obj.get_price(); }
+		}
+	};
+int main () {
+	shop_product my_shop;
+	my_shop.pr_co();
+	my_shop.init_product();
+return 0; }
